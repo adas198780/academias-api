@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AcademyController;
+use App\Http\Controllers\CourseController;
 
 // Public routes (no token needed)
 Route::post('/register', [AuthController::class, 'register']);
@@ -25,5 +26,6 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::apiResource('academies', AcademyController::class);
+    Route::apiResource('courses', CourseController::class);
 });
 });
